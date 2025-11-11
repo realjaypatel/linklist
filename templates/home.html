@@ -71,7 +71,9 @@
           <td class="text-center align-middle">{{ data.size or '—' }}</td>
 
           <!-- Date -->
-          <td class="text-center align-middle">{{ data.timestamp or 'N/A' }}</td>
+          <td class="text-center align-middle">
+            {{ data.fetched_at or 'N/A' }}
+          </td>
 
           <!-- Dummy stats -->
           <td class="text-center align-middle">0</td>
@@ -87,6 +89,46 @@
         {% endfor %}
       </tbody>
     </table>
+  </div>
+
+  <!-- Pagination Controls -->
+  <div class="d-flex justify-content-center mt-4 mb-4">
+    <nav>
+      <ul class="pagination">
+        {% if page > 1 %}
+        <li class="page-item">
+          <a class="page-link" href="{{ url_for('home', page=page-1) }}">Previous</a>
+        </li>
+        {% else %}
+        <li class="page-item disabled">
+          <span class="page-link">Previous</span>
+        </li>
+        {% endif %}
+
+        <!-- Show Page Numbers -->
+        {% for p in range(1, total_pages + 1) %}
+          {% if p == page %}
+          <li class="page-item active">
+            <span class="page-link">{{ p }}</span>
+          </li>
+          {% else %}
+          <li class="page-item">
+            <a class="page-link" href="{{ url_for('home', page=p) }}">{{ p }}</a>
+          </li>
+          {% endif %}
+        {% endfor %}
+
+        {% if page < total_pages %}
+        <li class="page-item">
+          <a class="page-link" href="{{ url_for('home', page=page+1) }}">Next</a>
+        </li>
+        {% else %}
+        <li class="page-item disabled">
+          <span class="page-link">Next</span>
+        </li>
+        {% endif %}
+      </ul>
+    </nav>
   </div>
 </div>
 {% endblock %}

@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% block title %}{{ link.title }} :: Nyaa.Land{% endblock %}
+
+{% block content %}
+<div align="center" class="mb-4">
+  <img style="height: 250px" src="/static/p2.jpg" alt="Banner" />
+</div>
+
+<div align="center" class="mb-4">
+  <b>Spread the love, not just the word! Give your friends the gift of reliable IPTV by referring them to PrivateIPTVAccess.com</b>
+</div>
+
+<div class="container">
+  <div class="panel panel-success">
+    <div class="panel-heading">
+      <h3 class="panel-title">{{ link.title }}</h3>
+    </div>
+
+    <div class="panel-body">
+      <div class="row mb-2">
+        <div class="col-md-2"><strong>Category:</strong></div>
+        <div class="col-md-4">{{ link.category or 'General' }}</div>
+        <div class="col-md-2"><strong>Date:</strong></div>
+        <div class="col-md-4">{{ link.timestamp or 'Just now' }}</div>
+      </div>
+
+      <div class="row mb-2">
+        <div class="col-md-2"><strong>Submitter:</strong></div>
+        <div class="col-md-4"><span class="text-success">Anonymous</span></div>
+        <div class="col-md-2"><strong>Seeders:</strong></div>
+        <div class="col-md-4"><span style="color: green;">0</span></div>
+      </div>
+
+      <div class="row mb-2">
+        <div class="col-md-2"><strong>Leechers:</strong></div>
+        <div class="col-md-4"><span style="color: red;">0</span></div>
+        <div class="col-md-2"><strong>Completed:</strong></div>
+        <div class="col-md-4">0</div>
+      </div>
+
+      <div class="row mb-2">
+        <div class="col-md-2"><strong>File size:</strong></div>
+        <div class="col-md-4">{{ link.size or 'Unknown' }}</div>
+        <div class="col-md-2"><strong>External Link:</strong></div>
+        <div class="col-md-4">
+          <a href="{{ link.url }}" target="_blank">{{ link.url }}</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel-footer clearfix">
+      <a href="{{ link.url }}" target="_blank"><i class="fa fa-link fa-fw"></i> Visit Link</a>
+      <span class="pull-right text-muted">ID: {{ link.id }}</span>
+    </div>
+  </div>
+
+  <div class="panel panel-default">
+    <div class="panel-heading"><h3 class="panel-title">Description</h3></div>
+    <div class="panel-body" id="torrent-description">
+      {{ link.desc or "No description provided." }}
+    </div>
+  </div>
+
+  <div class="panel panel-default">
+    <div class="panel-heading"><h3 class="panel-title">File Info</h3></div>
+    <div class="panel-body">
+      <ul>
+        <li><i class="fa fa-file"></i> {{ link.title }} <span class="file-size">({{ link.size or 'N/A' }})</span></li>
+      </ul>
+    </div>
+  </div>
+</div>
+{% endblock %}

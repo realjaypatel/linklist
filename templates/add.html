@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+{% block title %}Add Link | Nyaa.Land{% endblock %}
+
+{% block content %}
+<div class="container mt-4" style="max-width: 600px;">
+  <h2 class="text-center mb-4">Add a New Link</h2>
+
+  <form action="{{ url_for('add_link') }}" method="post">
+    <div class="form-group">
+      <label for="title">Title</label>
+      <input
+        type="text"
+        class="form-control"
+        id="title"
+        placeholder="Enter Title"
+        name="title"
+        required
+      />
+      <small class="form-text text-muted">
+        Your identity will not be revealed to anyone.
+      </small>
+    </div>
+
+    <div class="form-group">
+      <label for="link">Link</label>
+      <input
+        type="url"
+        class="form-control"
+        id="link"
+        placeholder="https://www.google.com"
+        name="link"
+        required
+      />
+      <small class="form-text text-muted">
+        Link to your website or file.
+      </small>
+    </div>
+
+    <div class="form-group">
+      <label for="size">Size</label>
+      <input
+        type="text"
+        class="form-control"
+        id="size"
+        placeholder="1.2 GB"
+        name="size"
+      />
+      <small class="form-text text-muted">
+        If it contains a file, specify its size (optional).
+      </small>
+    </div>
+
+    <div class="form-group">
+      <label for="category">Category</label>
+      <select class="form-control" id="category" name="category">
+        <option value="all" selected>All Categories</option>
+        <option value="anime">Anime</option>
+        <option value="audio">Audio</option>
+        <option value="books">Books</option>
+        <option value="literature">Literature</option>
+        <option value="movie">Movie</option>
+        <option value="photos">Photos</option>
+        <option value="youtube">Youtube</option>
+        <option value="software">Software</option>
+        <option value="games">Games</option>
+        <option value="application">Application</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label for="desc">Description</label>
+      <textarea
+        class="form-control"
+        id="desc"
+        rows="4"
+        placeholder="Describe your file or notes..."
+        name="desc"
+      ></textarea>
+      <small class="form-text text-muted">
+        Description of your file, website, or note.
+      </small>
+    </div>
+
+    <div class="text-center">
+      <button type="submit" class="btn btn-primary">Submit</button>
+    </div>
+  </form>
+</div>
+{% endblock %}

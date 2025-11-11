@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+{% block title %}Browse :: Nyaa.Land{% endblock %}
+
+{% block content %}
+<div align="center" class="mb-4">
+  <img style="height: 250px" src="/static/p2.jpg" alt="Banner" />
+</div>
+
+<div align="center" class="mb-4">
+  <b>
+    Spread the love, not just the word! Give your friends the gift of
+    reliable IPTV by referring them to PrivateIPTVAccess.com
+  </b>
+</div>
+
+<div class="container">
+  <div class="table-responsive">
+    <table class="table table-bordered table-hover table-striped torrent-list">
+      <thead>
+        <tr>
+          <th class="text-center" style="width: 80px">Category</th>
+          <th style="width: auto">Name</th>
+          <th class="text-center" style="width: 70px">Link</th>
+          <th class="text-center" style="width: 100px">Size</th>
+          <th class="text-center" style="width: 140px">Date</th>
+          <th class="text-center" style="width: 50px">
+            <i class="fa fa-arrow-up" aria-hidden="true"></i>
+          </th>
+          <th class="text-center" style="width: 50px">
+            <i class="fa fa-arrow-down" aria-hidden="true"></i>
+          </th>
+          <th class="text-center" style="width: 50px">
+            <i class="fa fa-check" aria-hidden="true"></i>
+          </th>
+        </tr>
+      </thead>
+
+      <tbody>
+        {% for data in links %}
+        <tr>
+          <!-- Category -->
+          <td class="text-center align-middle">
+            <img
+              src="/static/img/icons/linkey/{{ data.category or 'default' }}.png"
+              alt="{{ data.category or 'Category' }}"
+              class="category-icon"
+              style="height: 24px;"
+              onerror="this.src='https://nyaa.land/static/img/icons/nyaa/1_4.png'"
+            />
+          </td>
+
+          <!-- Title (links to /link/<id>) -->
+          <td class="align-middle">
+            <a href="{{ url_for('view_link', link_id=data._id) }}">
+              {{ data.title }}
+            </a>
+          </td>
+
+          <!-- External link -->
+          <td class="text-center align-middle">
+            {% if data.url %}
+            <a href="{{ data.url }}" target="_blank">
+              <i class="fa fa-fw fa-external-link"></i>
+            </a>
+            {% else %}
+            <span class="text-muted">—</span>
+            {% endif %}
+          </td>
+
+          <!-- Size -->
+          <td class="text-center align-middle">{{ data.size or '—' }}</td>
+
+          <!-- Date -->
+          <td class="text-center align-middle">{{ data.timestamp or 'N/A' }}</td>
+
+          <!-- Dummy stats -->
+          <td class="text-center align-middle">0</td>
+          <td class="text-center align-middle">0</td>
+          <td class="text-center align-middle">0</td>
+        </tr>
+        {% else %}
+        <tr>
+          <td colspan="8" class="text-center text-muted">
+            No links shared yet.
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
